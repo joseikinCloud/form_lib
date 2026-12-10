@@ -1780,6 +1780,13 @@ function showWrongFileName() {
   });
 }
 
+function setReadOnly(){
+  const readonlyObjectNames = ['SUPPLY_DOCUMENT_START_DATE', 'DOCUMENT_DEADLINE_DATE', 'ALERT_STARTING_DATE'];
+  readonlyObjectNames.forEach(name => {
+    $(`[name="${name}"]`).prop('readonly', true);
+  });
+}
+
 // eslint-disable-next-line no-unused-vars
 function initializeInstances() {
   InputObjects.initialize();
@@ -1811,6 +1818,7 @@ function executeFuncitonsOnload() {
   linkifyTspanText();
   getWrongFormIdentifiers();
   setEqualSpacing();
+  setReadOnly();
   if (window.location.hostname === 'stg.joseikin-cloud.jp') debugOnStg();
   setTenantID();
 }
