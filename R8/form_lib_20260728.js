@@ -1780,10 +1780,13 @@ function showWrongFileName() {
   });
 }
 
-function setReadOnly(){
+function setReadOnly() {
   const readonlyObjectNames = ['SUPPLY_DOCUMENT_START_DATE', 'DOCUMENT_DEADLINE_DATE', 'ALERT_STARTING_DATE'];
   readonlyObjectNames.forEach(name => {
-    $(`[name="${name}"]`).prop('readonly', true);
+    $(`[name="${name}"]`).prop('readonly', true).css({
+      'caret-color': 'transparent',
+      'background-color': 'rgba(0, 0, 0, 0.067)'
+    });
   });
 }
 
